@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# 개인별 Claude Code 설정 (공유용 launch.json, CLAUDE.md는 포함)
+.claude/settings.local.json

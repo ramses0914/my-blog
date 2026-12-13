@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-label="예시 이미지">
+  <rect width="640" height="240" fill="#e8eefb"/>
+  <circle cx="160" cy="120" r="60" fill="#2458c6" opacity="0.85"/>
+  <rect x="260" y="80" width="280" height="18" rx="9" fill="#2458c6" opacity="0.6"/>
+  <rect x="260" y="112" width="220" height="14" rx="7" fill="#2458c6" opacity="0.35"/>
+  <rect x="260" y="140" width="250" height="14" rx="7" fill="#2458c6" opacity="0.35"/>
+</svg>
