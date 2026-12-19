@@ -4,5 +4,11 @@
     "title": "포개기",
     "description": "5×5 판에서 같은 숫자를 포개 256을 만드는 퍼즐. 별 타일은 어떤 숫자와도 합쳐집니다.",
     "href": "apps/merge-tiles/"
+  },
+  {
+    "slug": "pixel-editor",
+    "title": "점점",
+    "description": "16×16 칸에 점을 찍어 그리는 도트 그림판. 팔레트·채우기·되돌리기를 쓰고 투명 배경 PNG로 저장합니다.",
+    "href": "apps/pixel-editor/"
   }
 ]

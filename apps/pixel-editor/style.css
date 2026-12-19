@@ -1,0 +1,502 @@
+/* =========================================================
+   점점 스타일
+   테마 색은 아래 변수로만 정의하고, 컴포넌트에서는 변수만 참조합니다.
+   기본 색 값은 블로그(css/style.css)와 같습니다.
+   사용자가 칠한 칸과 팔레트 견본의 색은 그림 데이터라 JS가 인라인으로 넣습니다.
+   주석의 숫자는 글자색과 바탕색의 대비입니다.
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1f2328;      /* --bg 15.80:1, --surface 14.74:1 */
+  --muted: #5d6670;     /* --bg 5.83:1, --surface 5.44:1 */
+  --accent: #2458c6;    /* --bg 6.39:1 */
+  --border: #e3e6ea;
+  --on-accent: #ffffff; /* --accent 6.39:1 */
+
+  /* 체크무늬(투명 칸)와 칸 사이 선 */
+  --check-a: #ffffff;
+  --check-b: #d8dce1;
+  --grid-line: #c9ced4;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+    "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --radius: 6px;
+  --gap: 0.375rem;
+  --swatch-gap: 0.25rem;
+  --anim: 120ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121417;
+  --surface: #1a1d21;
+  --text: #e4e6e9;      /* --bg 14.76:1, --surface 13.53:1 */
+  --muted: #9aa3ad;     /* --bg 7.22:1, --surface 6.62:1 */
+  --accent: #7aa7ff;    /* --bg 7.73:1 */
+  --border: #2b3036;
+  --on-accent: #121417; /* --accent 7.73:1 */
+
+  --check-a: #24282d;
+  --check-b: #33383f;
+  --grid-line: #3a4048;
+}
+
+/* =========================================================
+   기본
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   레이아웃 (모바일 우선: 한 열)
+   ========================================================= */
+.page {
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   버튼
+   ========================================================= */
+.btn-row {
+  display: grid;
+  gap: var(--gap);
+}
+
+.tools {
+  grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+}
+
+.edits {
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--anim), border-color var(--anim), color var(--anim);
+}
+
+.btn-tool {
+  font-size: 0.875rem;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+/* 선택된 도구와 "PNG로 저장"에만 강조색을 씁니다. */
+.btn-tool[aria-pressed="true"],
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 할 것이 없는 되돌리기·다시 하기: 포커스는 유지하고 흐리게만 표시 */
+.btn[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btn[aria-disabled="true"]:hover {
+  border-color: var(--border);
+}
+
+/* =========================================================
+   격자
+   ========================================================= */
+.board-wrap {
+  width: 100%;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  grid-template-rows: repeat(16, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--grid-line);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.cell {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 투명 칸: 한 칸에 2×2 체크무늬 */
+.cell.is-empty {
+  background: conic-gradient(
+    var(--check-b) 25%,
+    var(--check-a) 0 50%,
+    var(--check-b) 0 75%,
+    var(--check-a) 0
+  ) 0 0 / 50% 50%;
+}
+
+/* 키보드 커서: 안쪽 --bg, 바깥 --accent 이중 테두리. 격자가 :focus-visible일 때만 보입니다. */
+.board:focus-visible .cell.is-cursor {
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 2px var(--bg), 0 0 0 2px var(--accent);
+}
+
+/* =========================================================
+   색
+   ========================================================= */
+.colors {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.color-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.current-swatch {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.current-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.current-name {
+  font-weight: 600;
+}
+
+.current-hex {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.custom-color {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.custom-color input {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.custom-color input::-webkit-color-swatch-wrapper {
+  padding: 4px;
+}
+
+.custom-color input::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+.custom-color input::-moz-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+/* 현재 색이 팔레트에 없을 때 직접 고르기에 선택 고리 */
+.custom-color.is-selected input {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+}
+
+.custom-color input:focus-visible {
+  outline-offset: 6px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: var(--swatch-gap);
+}
+
+.swatch {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.swatch[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+}
+
+.swatch:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline-offset: 6px;
+}
+
+/* =========================================================
+   저장·도움말
+   ========================================================= */
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap) 0.5rem;
+}
+
+.save-label {
+  font-size: 0.9375rem;
+}
+
+.save-select {
+  flex: 1 1 8rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.save .btn-primary {
+  flex: 1 1 auto;
+  padding: 0.25rem 1rem;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.help p {
+  margin: 0 0 0.25rem;
+}
+
+/* =========================================================
+   넓은 화면: 격자 왼쪽, 나머지는 오른쪽 세로 열
+   ========================================================= */
+@media (min-width: 768px) {
+  .page {
+    max-width: 54rem;
+    padding: 2rem 1rem;
+  }
+
+  /* 격자 한 변: 32rem, 화면 높이, 그리고 오른쪽 열(--side-min)을 남기는 폭 중 가장 작은 값(최소 18rem).
+     768~900px대에서도 오른쪽 열이 좁아져 글자가 꺾이지 않게 합니다. */
+  .layout {
+    --side-min: 19rem;
+    --board-size: max(18rem, min(32rem, 100vh - 4rem, 100vw - 2rem - 1.5rem - var(--side-min)));
+    grid-template-columns: var(--board-size) minmax(0, 1fr);
+    grid-template-areas:
+      "board tools"
+      "board edits"
+      "board colors"
+      "board save"
+      "board help";
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  @supports (height: 100svh) {
+    .layout {
+      --board-size: max(18rem, min(32rem, 100svh - 4rem, 100vw - 2rem - 1.5rem - var(--side-min)));
+    }
+  }
+
+  .board-wrap { grid-area: board; }
+  .tools { grid-area: tools; }
+  .edits { grid-area: edits; }
+  .colors { grid-area: colors; }
+  .save { grid-area: save; }
+  .help { grid-area: help; }
+}
+
+/* =========================================================
+   미리보기 모드(?preview): 격자(왼쪽) + 팔레트 4×4(오른쪽)
+   ========================================================= */
+[data-preview] body {
+  overflow: hidden;
+}
+
+[data-preview] .page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  height: 100vh;
+  padding: 0.5rem;
+}
+
+[data-preview] .layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+[data-preview] .app-header,
+[data-preview] .tools,
+[data-preview] .edits,
+[data-preview] .color-current,
+[data-preview] .save,
+[data-preview] .help {
+  display: none;
+}
+
+[data-preview] .board-wrap {
+  flex: none;
+  width: min(100vh - 1rem, 60vw);
+}
+
+[data-preview] .board {
+  cursor: default;
+}
+
+/* 미리보기 견본은 조작하지 않으므로 44px 규칙에서 제외합니다. */
+[data-preview] .palette {
+  --sw: calc(min((100vh - 1rem) / 4, (40vw - 1.5rem) / 4) - var(--swatch-gap));
+  grid-template-columns: repeat(4, var(--sw));
+}
+
+[data-preview] .swatch {
+  width: var(--sw);
+  height: var(--sw);
+  min-width: 0;
+  min-height: 0;
+  border-radius: 3px;
+  cursor: default;
+}
+
+/* =========================================================
+   움직임 줄이기
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
+
+/* hidden 속성이 display 규칙보다 우선하도록 맨 끝에 둡니다. */
+[hidden] {
+  display: none;
+}
