@@ -7,7 +7,10 @@ import { renderMarkdown } from './markdown.js';
 import { initThemeToggle } from './theme.js';
 
 const POSTS_DIR = 'posts/';
+const APPS_MANIFEST = 'apps/index.json';
 const SITE_TITLE = 'my-blog';
+// 웹앱 주소는 이 형식(apps/<폴더>/)만 허용합니다.
+const APP_HREF = /^apps\/[a-z0-9-]+\/$/;
 
 const app = document.getElementById('app');
 const dateFormat = new Intl.DateTimeFormat('ko-KR', {
@@ -17,6 +20,7 @@ const dateFormat = new Intl.DateTimeFormat('ko-KR', {
 });
 
 let postsPromise = null;
+let appsPromise = null;
 let firstRender = true;
 
 /* ---------------------------------------------------------
@@ -83,6 +87,26 @@ function getPosts() {
   return postsPromise;
 }
 
+// 웹앱 매니페스트를 읽습니다. 실패해도 글 목록은 보여야 하므로 빈 배열을 돌려줍니다.
+async function loadApps() {
+  try {
+    const items = JSON.parse(await fetchText(APPS_MANIFEST));
+    if (!Array.isArray(items)) throw new Error(`${APPS_MANIFEST} 은 배열이어야 합니다`);
+    return items.filter((item) =>
+      item && typeof item.title === 'string' && typeof item.href === 'string' &&
+      APP_HREF.test(item.href));
+  } catch (err) {
+    console.warn(err);
+    appsPromise = null; // 다음 이동 때 다시 시도
+    return [];
+  }
+}
+
+function getApps() {
+  if (!appsPromise) appsPromise = loadApps();
+  return appsPromise;
+}
+
 /* ---------------------------------------------------------
    DOM 헬퍼
    --------------------------------------------------------- */
@@ -122,24 +146,59 @@ function renderMeta(post) {
    화면
    --------------------------------------------------------- */
 
-function renderList(posts) {
-  const heading = el('h1', { class: 'page-heading', text: `전체 글 ${posts.length}` });
+function renderApps(apps) {
+  if (!apps.length) return null;
+
+  const list = el('ul', { class: 'app-list' },
+    apps.map((item) =>
+      el('li', { class: 'app-card' }, [
+        // 미리보기는 보기 전용: 포커스·터치를 받지 않고, 카드 링크가 클릭을 받습니다.
+        el('div', { class: 'app-preview' },
+          el('iframe', {
+            src: `${item.href}?preview`,
+            title: `${item.title} 미리보기`,
+            loading: 'lazy',
+            tabindex: '-1',
+            'aria-hidden': 'true',
+          })),
+        el('h3', {}, el('a', { href: item.href, text: item.title })),
+        item.description ? el('p', { text: item.description }) : null,
+      ]),
+    ),
+  );
+  return el('section', { class: 'app-section', 'aria-labelledby': 'apps-heading' }, [
+    el('h2', { class: 'page-heading', id: 'apps-heading', text: `웹앱 ${apps.length}` }),
+    list,
+  ]);
+}
+
+function renderPostList(posts) {
+  const heading = el('h2', { class: 'page-heading', id: 'posts-heading', text: `전체 글 ${posts.length}` });
   if (!posts.length) {
-    return el('section', {}, [heading, el('p', { class: 'status', text: '아직 글이 없습니다.' })]);
+    return el('section', { 'aria-labelledby': 'posts-heading' },
+      [heading, el('p', { class: 'status', text: '아직 글이 없습니다.' })]);
   }
 
   const list = el('ul', { class: 'post-list' },
     posts.map((post) =>
       el('li', { class: 'post-item' }, [
         el('article', {}, [
-          el('h2', {}, el('a', { href: postHref(post.slug), text: post.title })),
+          el('h3', {}, el('a', { href: postHref(post.slug), text: post.title })),
           renderMeta(post),
           post.description ? el('p', { text: post.description }) : null,
         ]),
       ]),
     ),
   );
-  return el('section', {}, [heading, list]);
+  return el('section', { 'aria-labelledby': 'posts-heading' }, [heading, list]);
+}
+
+function renderList(posts, apps) {
+  return el('div', { class: 'home' }, [
+    el('h1', { class: 'visually-hidden', text: SITE_TITLE }),
+    renderApps(apps),
+    renderPostList(posts),
+  ]);
 }
 
 function renderPost(post) {
@@ -214,7 +273,8 @@ async function route() {
   }
 
   if (hash === '' || hash === '#') {
-    show(renderList(posts), null);
+    const apps = await getApps();
+    show(renderList(posts, apps), null);
     return;
   }
 

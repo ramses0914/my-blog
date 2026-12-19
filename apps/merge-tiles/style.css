@@ -1,0 +1,516 @@
+/* =========================================================
+   포개기 스타일
+   색은 아래 변수로만 정의하고, 컴포넌트에서는 변수만 참조합니다.
+   기본 색 값은 블로그(css/style.css)와 같습니다.
+   타일 9단계는 강조색(파랑) 한 가지 계열입니다.
+   연한 단계는 --accent를 --surface에 섞고, 진한 쪽 단계는 서로 구분되도록
+   라이트에서는 남색(#0a1a40) 쪽으로 더 어둡게, 다크에서는 흰색 쪽으로 더 밝게 섞었습니다.
+   괄호 안은 섞은 방법과 비율, 주석의 숫자는 글자색과의 대비입니다.
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1f2328;
+  --muted: #5d6670;
+  --accent: #2458c6;
+  --border: #e3e6ea;
+  --on-accent: #ffffff;
+  --overlay: rgba(255, 255, 255, 0.9);
+
+  /* 라이트: 1~6단계 글자 --text, 7~9단계 글자 --bg */
+  --tile-1: #e1e7f4; /* 10%, 12.74:1 */
+  --tile-2: #ccd7ef; /* 20%, 10.93:1 */
+  --tile-3: #b5c6e9; /* 31%, 9.19:1 */
+  --tile-4: #9cb3e3; /* 43%, 7.50:1 */
+  --tile-5: #809edc; /* 56%, 5.90:1 */
+  --tile-6: #678bd6; /* 68%, 4.69:1 */
+  --tile-7: #416ecd; /* 86%, 4.84:1 */
+  --tile-8: #1d47a0; /* --accent에 남색 28%, 8.53:1 */
+  --tile-9: #15357b; /* --accent에 남색 56%, 11.49:1 */
+  --tile-text-1: var(--text);
+  --tile-text-2: var(--text);
+  --tile-text-3: var(--text);
+  --tile-text-4: var(--text);
+  --tile-text-5: var(--text);
+  --tile-text-6: var(--text);
+  --tile-text-7: var(--bg);
+  --tile-text-8: var(--bg);
+  --tile-text-9: var(--bg);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+    "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --radius: 6px;
+  --gap: 0.375rem;
+  --board-max: 26rem;
+  --anim: 120ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121417;
+  --surface: #1a1d21;
+  --text: #e4e6e9;
+  --muted: #9aa3ad;
+  --accent: #7aa7ff;
+  --border: #2b3036;
+  --on-accent: #121417;
+  --overlay: rgba(18, 20, 23, 0.9);
+
+  /* 다크: 1~5단계 글자 --text, 6~9단계 글자 --bg */
+  --tile-1: #242b37; /* 10%, 11.38:1 */
+  --tile-2: #2d394d; /* 20%, 9.31:1 */
+  --tile-3: #374664; /* 30%, 7.56:1 */
+  --tile-4: #40547a; /* 40%, 6.07:1 */
+  --tile-5: #4a6290; /* 50%, 4.88:1 */
+  --tile-6: #5f80c1; /* 72%, 4.70:1 */
+  --tile-7: #7aa7ff; /* 100%, 7.73:1 */
+  --tile-8: #a2c1ff; /* --accent에 흰색 30%, 10.20:1 */
+  --tile-9: #cadcff; /* --accent에 흰색 60%, 13.35:1 */
+  --tile-text-1: var(--text);
+  --tile-text-2: var(--text);
+  --tile-text-3: var(--text);
+  --tile-text-4: var(--text);
+  --tile-text-5: var(--text);
+  --tile-text-6: var(--bg);
+  --tile-text-7: var(--bg);
+  --tile-text-8: var(--bg);
+  --tile-text-9: var(--bg);
+}
+
+/* =========================================================
+   기본
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   레이아웃 (모바일 우선: 한 열)
+   ========================================================= */
+.page {
+  max-width: calc(var(--board-max) + 2rem);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* 점수판 */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.375rem 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.score-label {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.score-value {
+  display: block;
+  min-height: 1.6em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.score-gain {
+  color: var(--accent);
+}
+
+.score-gain.is-flash {
+  animation: flash calc(var(--anim) * 3) ease-out;
+}
+
+/* 상태 줄 */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* =========================================================
+   게임 판
+   ========================================================= */
+.board-wrap {
+  position: relative;
+  width: min(100%, var(--board-max));
+}
+
+.board {
+  --n: 5;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--gap);
+  background: var(--bg);
+  border-radius: var(--radius);
+  container-type: inline-size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  height: 100%;
+}
+
+.cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tiles {
+  position: absolute;
+  inset: var(--gap);
+}
+
+.tile {
+  --size: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  z-index: 2;
+  transform: translate(
+    calc(var(--x, 0) * (100% + var(--gap))),
+    calc(var(--y, 0) * (100% + var(--gap)))
+  );
+  transition: transform var(--anim) ease-in-out;
+}
+
+.tile-absorbed {
+  z-index: 1;
+}
+
+.tile-merged {
+  z-index: 3;
+}
+
+.tile-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--tile-1);
+  color: var(--tile-text-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  font-size: 1.25rem;
+  font-size: 7.5cqi;
+}
+
+.tile[data-digits="3"] .tile-inner {
+  font-size: 1.125rem;
+  font-size: 6.25cqi;
+}
+
+.tile[data-digits="4"] .tile-inner {
+  font-size: 0.9375rem;
+  font-size: 5cqi;
+}
+
+.tile[data-digits="5"] .tile-inner {
+  font-size: 0.75rem;
+  font-size: 4cqi;
+}
+
+.tile[data-level="2"] .tile-inner { background: var(--tile-2); color: var(--tile-text-2); }
+.tile[data-level="3"] .tile-inner { background: var(--tile-3); color: var(--tile-text-3); }
+.tile[data-level="4"] .tile-inner { background: var(--tile-4); color: var(--tile-text-4); }
+.tile[data-level="5"] .tile-inner { background: var(--tile-5); color: var(--tile-text-5); }
+.tile[data-level="6"] .tile-inner { background: var(--tile-6); color: var(--tile-text-6); }
+.tile[data-level="7"] .tile-inner { background: var(--tile-7); color: var(--tile-text-7); }
+.tile[data-level="8"] .tile-inner { background: var(--tile-8); color: var(--tile-text-8); }
+.tile[data-level="9"] .tile-inner { background: var(--tile-9); color: var(--tile-text-9); }
+
+/* 별 타일: 색뿐 아니라 점선 테두리로도 구분합니다. */
+.tile-star .tile-inner {
+  background: var(--surface);
+  color: var(--accent);
+  border: 2px dashed var(--accent);
+  font-size: 1.5rem;
+  font-size: 9cqi;
+}
+
+.tile-new .tile-inner {
+  animation: appear var(--anim) ease-out;
+}
+
+.tile-merged .tile-inner {
+  animation: pop var(--anim) ease-out;
+}
+
+/* 목표 달성·게임 오버 안내 창 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--overlay);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.overlay-message {
+  margin: 0;
+  max-width: 20rem;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* =========================================================
+   버튼·도움말
+   ========================================================= */
+.controls {
+  display: flex;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.help {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.help p {
+  margin: 0 0 0.25rem;
+}
+
+/* =========================================================
+   넓은 화면: 판 왼쪽, 나머지는 오른쪽 세로 열
+   ========================================================= */
+@media (min-width: 768px) {
+  .page {
+    max-width: 44rem;
+    padding: 2rem 1rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, var(--board-max)) minmax(0, 1fr);
+    grid-template-areas:
+      "board scores"
+      "board status"
+      "board controls"
+      "board help";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .board-wrap { grid-area: board; }
+  .scores { grid-area: scores; }
+  .status { grid-area: status; }
+  .controls { grid-area: controls; }
+  .help { grid-area: help; }
+}
+
+/* =========================================================
+   미리보기 모드(?preview): 판만 꽉 차게
+   ========================================================= */
+[data-preview] body {
+  overflow: hidden;
+}
+
+[data-preview] .page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: none;
+  height: 100vh;
+  padding: 0.25rem;
+}
+
+[data-preview] .layout {
+  display: block;
+}
+
+[data-preview] .app-header,
+[data-preview] .scores,
+[data-preview] .status,
+[data-preview] .controls,
+[data-preview] .help,
+[data-preview] .overlay {
+  display: none;
+}
+
+[data-preview] .board-wrap {
+  width: min(100vw - 0.5rem, 100vh - 0.5rem);
+}
+
+/* =========================================================
+   애니메이션
+   ========================================================= */
+@keyframes appear {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes flash {
+  from { transform: scale(1.25); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile-inner,
+  .score-gain {
+    transition: none;
+    animation: none;
+  }
+
+  .tile-new .tile-inner,
+  .tile-merged .tile-inner,
+  .score-gain.is-flash {
+    animation: none;
+  }
+}
+
+/* hidden 속성이 display 규칙보다 우선하도록 맨 끝에 둡니다. */
+[hidden] {
+  display: none;
+}

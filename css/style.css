@@ -201,6 +201,96 @@ main:focus {
   letter-spacing: 0.04em;
 }
 
+/* 화면에는 숨기고 스크린 리더에는 읽히는 텍스트 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   웹앱 카드
+   ========================================================= */
+.app-section {
+  margin-bottom: 3rem;
+}
+
+.app-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.app-card:hover {
+  border-color: var(--accent);
+}
+
+.app-preview {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.app-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.app-card h3 {
+  margin: 0;
+  padding: 0.875rem 1rem 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.app-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* 제목 링크가 카드 전체를 덮어서, 카드 어디를 눌러도 앱으로 이동 */
+.app-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.app-card:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.app-card h3 a:focus-visible {
+  outline: none;
+}
+
+.app-card p {
+  margin: 0.375rem 0 0;
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 .post-list {
   list-style: none;
   margin: 0;
@@ -217,19 +307,19 @@ main:focus {
   padding-top: 0;
 }
 
-.post-item h2 {
+.post-item h3 {
   margin: 0 0 0.25rem;
   font-size: 1.25rem;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
-.post-item h2 a {
+.post-item h3 a {
   color: var(--text);
   text-decoration: none;
 }
 
-.post-item h2 a:hover {
+.post-item h3 a:hover {
   color: var(--accent);
 }
 
@@ -462,8 +552,12 @@ main:focus {
     font-size: 2.25rem;
   }
 
-  .post-item h2 {
+  .post-item h3 {
     font-size: 1.375rem;
+  }
+
+  .app-list {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

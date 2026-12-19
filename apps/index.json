@@ -1,0 +1,8 @@
+[
+  {
+    "slug": "merge-tiles",
+    "title": "포개기",
+    "description": "5×5 판에서 같은 숫자를 포개 256을 만드는 퍼즐. 별 타일은 어떤 숫자와도 합쳐집니다.",
+    "href": "apps/merge-tiles/"
+  }
+]
